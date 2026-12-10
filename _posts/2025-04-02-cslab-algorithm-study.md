@@ -32,4 +32,4 @@ PR 코멘트에는 이번 주 문제의 알고리즘 분류, 어려웠던 문제
 
 기초 코드 작성 → 수학 → 배열/연결 리스트 → 문자열 → 정렬 → 스택/큐/덱 → 해시 → 완전탐색/재귀/시뮬레이션 → 백트래킹 → 그리디 → BFS/DFS → 이분탐색/투 포인터 → DP → DP Advanced → 우선순위 큐 → 트리/BST → 그래프/위상정렬 → Union-Find/MST → 플로이드/다익스트라 → KMP/Trie
 
-챕터마다 발표 슬라이드와 대표 문제(예: DP 챕터의 2×n 타일링 · 정수 삼각형 · 도둑질 · 스티커 모으기)를 붙였다. 자료는 [Algorithm_Deep_Dive](https://github.com/llouis0622/Algorithm_Deep_Dive), 스터디 규칙은 [algorithm_study_for_ksu_cslab](https://github.com/llouis0622/algorithm_study_for_ksu_cslab)에 있다.
+챕터마다 발표 슬라이드와 대표 문제(예: DP 챕터의 2×n 타일링 · 정수 삼각형 · 도둑질 · 스티커 모으기)를 붙였다. 스터디 저장소는 [KSU-CSLab/Algorithm_Study](https://github.com/KSU-CSLab/Algorithm_Study)에 있다.

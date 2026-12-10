@@ -66,4 +66,4 @@ CV/딥러닝의 교과서. 이해하지 못하더라도 일단 강의를 끝까�
 7. 컴퓨터 비전과 딥러닝
 8. 자연어 처리와 컴퓨터비전 심층학습
 
-이 목록은 실제로 내가 Notion "AI Deep Dive"에 한 권씩 정리해 온 순서이기도 하다. 정리는 [AI_and_Data_Deep_Dive](https://github.com/llouis0622/AI_and_Data_Deep_Dive) 레포에 함께 올리고 있다.
+이 목록은 실제로 내가 Notion "AI Deep Dive"에 한 권씩 정리해 온 순서이기도 하다. 이 흐름을 다시 한 권으로 엮은 것이 [AIology](https://llouis0622.github.io/AI/)다.
