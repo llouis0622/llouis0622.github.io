@@ -29,7 +29,7 @@ body_class: is-home
 <section class="container section">
   <div class="section__head">
     <h2 class="section__title">지금 하는 일</h2>
-    <span class="chip">{{ p.now.since }} –</span>
+    <span class="chip">{{ p.now.since }}부터</span>
   </div>
   <div class="card card--now">
     <p class="card--now__org">{{ p.now.company }} · {{ p.now.team }} · {{ p.now.title }}</p>
@@ -58,7 +58,7 @@ body_class: is-home
     <a class="section__more" href="{{ '/log/' | relative_url }}">전체 보기 →</a>
   </div>
   <ul class="post-list">
-    {%- for post in site.posts limit: 5 -%}
+    {%- for post in site.posts limit: 3 -%}
       {%- include post-card.html post=post -%}
     {%- endfor -%}
   </ul>
@@ -69,9 +69,9 @@ body_class: is-home
     <h2 class="section__title">한눈에 보기</h2>
   </div>
   <ul class="stats">
-    <li class="stat"><span class="stat__num">99.3<small>%</small></span><span class="stat__label">사내 HR RAG 챗봇 정확도<br>145문항 골든셋</span></li>
-    <li class="stat"><span class="stat__num">37<small>종</small></span><span class="stat__label">OCR MLOps 노드 선언<br>라벨링 → 학습 → 평가 → 승격</span></li>
-    <li class="stat"><span class="stat__num">157<small>만 행</small></span><span class="stat__label">온톨로지 질의 시스템 승인 데이터<br>Oracle 287개 테이블 의미 복원</span></li>
-    <li class="stat"><span class="stat__num">1<small>st</small></span><span class="stat__label">KT 디지털인재장학생<br>최우수 프로젝트 · 디인재상</span></li>
+    <li class="stat"><span class="stat__num">99.3<small>%</small></span><span class="stat__label">HR 챗봇 정확도</span></li>
+    <li class="stat"><span class="stat__num">157<small>만 행</small></span><span class="stat__label">온톨로지 질의 데이터</span></li>
+    <li class="stat"><span class="stat__num">37<small>종</small></span><span class="stat__label">OCR MLOps 노드</span></li>
+    <li class="stat"><span class="stat__num">1<small>st</small></span><span class="stat__label">KT 최우수 프로젝트상</span></li>
   </ul>
 </section>

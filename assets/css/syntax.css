@@ -1,4 +1,4 @@
-/* Rouge 코드 하이라이트 — 흑백 톤에 맞춘 저채도 팔레트 (다크/라이트 공용 변수) */
+/* Rouge 코드 하이라이트 - 흑백 톤에 맞춘 저채도 팔레트 (다크/라이트 공용 변수) */
 :root, :root[data-theme="dark"] {
   --hl-comment: #6f6f78;
   --hl-keyword: #f4f4f5;

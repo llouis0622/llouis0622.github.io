@@ -1,124 +1,108 @@
-# ─────────────────────────────────────────────
-#  이력서 데이터 — /resume/ 페이지가 이 파일을 읽어 렌더링합니다.
-#  항목을 추가/수정하면 페이지에 바로 반영됩니다.
-# ─────────────────────────────────────────────
+# 이력서 데이터. /resume/ 페이지가 이 파일을 읽어 렌더링합니다.
+# 항목을 추가하거나 고치면 페이지에 바로 반영됩니다.
 
 updated: 2026-12-10
 
 profile:
   summary: >-
-    AI 모델링과 RAG, 온톨로지 기반 지식 시스템, MLOps 플랫폼 개발 경험을 바탕으로 고객의 요구를
-    실제 사용할 수 있는 AI 솔루션으로 구현하는 엔지니어입니다. 데이터 분석과 모델 설계부터
-    서비스 구현, 품질 검증과 운영 고도화까지 AI 서비스의 전 과정을 경험했습니다.
-    기술과 현업 사이에서 요구사항을 구체화하고, 사람이 승인하고 근거를 확인할 수 있는
-    결과를 끝까지 만들어냅니다.
+    회사 데이터를 지식으로 바꾸고, 그 위에서 일하는 AI를 만드는 엔지니어입니다.
+    RAG 챗봇, 온톨로지 질의 시스템, MLOps 플랫폼을 설계부터 구현, 검증, 운영까지 직접 맡았습니다.
+    답에는 근거를, 실행에는 사람의 승인을 붙이는 구조를 먼저 설계합니다.
 
 experience:
   - company: 동연에스엔티 (DY S&T)
     title: 제조AI연구소 · AI 연구원
-    period: 2026.08 – 재직 중
+    period: 2026.08 - 재직 중
     projects:
       - name: Ontology · 업무 의미 작업대
-        summary: 온톨로지 기반 제조 업무 지식 탐색 · 질의 시스템. 업무 의미 복원 엔진과 그래프 · 질의 작업대 단독 설계 · 개발 (2026.09 – 진행 중)
-        stack: [Python, FastAPI, Oracle, SQLite, SQLGlot, RDFLib, JavaScript, Cytoscape.js, Claude API]
+        summary: 회사 DB에서 업무 지식을 복원해 근거와 함께 답하는 질의 시스템. 단독 설계 · 개발 (2026.09 - 진행 중)
+        stack: [Python, FastAPI, Oracle, SQLite, SQLGlot, RDFLib, Cytoscape.js, Claude API]
         bullets:
-          - "업무 의미 복원 : 외래키가 정의되지 않은 Oracle 287개 테이블 · 6,320개 컬럼과 PL/SQL · MES 소스를 분석해 업무 객체 · 관계 후보를 추출하고, 원천 근거 · 신뢰도 · 조회 경로를 관리하는 파이프라인 구현"
-          - "조회 신뢰성 : 사전 실행 검증한 조회와 실행 게이트를 연결해 복합키 누락 · 조인 중복 · 미검증 관계에 따른 오답을 통제하고, 질문 조건이 부족하면 되묻거나 답변을 보류하도록 구성"
-          - "서비스 구현 : 그래프 탐색 · 검색 · 대화 · 제안 · 검토 · 승인 · 변경 이력을 통합하고, 35개 테이블 · 약 157만 행의 승인 데이터를 SQLite에 반입해 원천 기록과 조회 근거를 함께 제시"
-          - "추론 확장 : 승인된 Horn 규칙과 명시적 사실을 기반으로 시간 조건 · 상태 충돌 · 가정 변경 비교를 처리하고, 도출된 결론의 전제와 규칙을 추적하는 추론 기능 구현"
-          - "LLM 연계 : Claude 기반 질문 해석과 일반 대화를 연결하고, 자료 조회 · 계산 · 답변은 로컬 엔진이 수행하도록 분리해 원천 데이터의 외부 전송을 제한하고 규칙 기반 대체 경로 구성"
-          - "범용화 : 파일(JSON · CSV · Turtle · SQL · SQLite)과 DB 카탈로그(PostgreSQL · MySQL · Oracle) 구조 입력, 회사별 도메인 패키지 규격을 더해 가명 합성 두 번째 회사의 질문 14문이 기대 상태 14/14로 동작함을 확인"
-          - "검증 체계 : 업무 정의 14개를 승인 경로로 기록하고 13개를 실제 자료 판과 독립 대조, Python 3,100여 건 · JavaScript 약 1,000건의 자동 시험으로 회귀 통제"
+          - "외래키가 없는 Oracle 287개 테이블 · 6,320개 컬럼과 PL/SQL에서 업무 객체와 관계를 복원해 17개 업무 개념 지도로 구성"
+          - "검증된 조회만 실행하고 조건이 부족하면 되묻거나 보류. 답마다 원천 기록과 조회 경로 제시 (승인 데이터 약 157만 행)"
+          - "Claude는 질문 해석만 맡고 조회 · 계산 · 답변은 로컬 엔진이 수행해 원천 데이터의 외부 전송 차단"
+          - "회사별 도메인 패키지로 범용화해 합성 두 번째 회사의 질문 14문이 14/14 동작"
       - name: OCR MLOps 플랫폼
-        summary: AI 개발자가 아니어도 라벨링 → 학습 구성 → 시험 → 학습 → 평가 → 비교 → 승격을 노드로 이어 돌리는 사내망 OCR MLOps 플랫폼 설계 · 개발 (2026.10 – 진행 중)
-        stack: [Python, FastAPI, PostgreSQL, Next.js, React Flow, Label Studio, MLflow, PaddleOCR, TrOCR, ONNX, Docker Compose]
+        summary: 라벨링부터 학습, 평가, 승격까지 노드로 이어 돌리는 사내망 MLOps 플랫폼 (2026.10 - 진행 중)
+        stack: [Python, FastAPI, PostgreSQL, Next.js, Label Studio, MLflow, PaddleOCR, TrOCR, ONNX, Docker Compose]
         bullets:
-          - "워크플로우 엔진 : 노드 선언 37종 · 실행 프로그램 34종(전처리 · 학습 구성 · 데이터셋 · 학습 · 평가 · ONNX 변환 · 추론)을 캔버스에서 잇고, 노드 시험 → 연결 검증 → 승인 → 실행 순으로만 학습이 돌도록 상태 전이 설계"
-          - "실행 격리 · 재현성 : 외부 망을 차단한 학습 컨테이너, 노드 코드 digest와 실행환경 고정, 자원 상한으로 승인된 확정본만 실행되게 구성"
-          - "평가 · 비교 : 학습과 분리한 독립 평가 기록과, 평가 세트 · 평가기 · 지표가 같은 결과끼리만 비교하는 규칙 구현. 공용 GPU 서버에서 Detection + TrOCR 전체 흐름 완주"
-          - "승격 · 서빙 : ONNX 변환 · 평가 → 승격 요청(하한 판정) → 사람 승인 → 운영 모델 별칭 맞춤 · 내부망 서빙 재적재까지 한 흐름으로 연결"
-          - "운영 : 감사 기록 · 알림 · 모니터링 · 자동 트리거(실행은 사람 승인 뒤), 백업 · 복구 · 폐쇄망 반입 도구, 자동 시험 2,500여 건과 Playwright 화면 흐름 시험"
-      - name: AI 서버 구축 · 전사 AI 협업 플랫폼
-        summary: Orca 기반 공용 AI 서버와 GitLab, 관리 대시보드 구축 · 운영 (2026.10 – 진행 중)
-        stack: [Orca, Claude Code, Codex, GitLab, FastAPI, React, TypeScript, SQLite, Linux, systemd]
+          - "노드 37종을 캔버스에서 잇고, 시험 → 연결 검증 → 승인 → 실행 순서로만 학습이 돌도록 설계"
+          - "망을 차단한 학습 컨테이너와 독립 평가, 같은 조건끼리만 비교하는 규칙 구현. GPU 서버에서 Detection + TrOCR 전체 흐름 완주"
+          - "ONNX 변환 → 승격 승인 → 내부망 서빙까지 연결, 자동 시험 2,500여 건으로 회귀 통제"
+      - name: AI 서버 구축
+        summary: Orca 기반 공용 AI 서버와 GitLab, 관리 대시보드 구축 · 운영 (2026.10 - 진행 중)
+        stack: [Orca, Claude Code, Codex, GitLab, FastAPI, React, TypeScript, Linux]
         bullets:
-          - "서버 구축 : 공용 AI 서버에 Orca와 GitLab을 올리고, 계정 · 팀 · 프로젝트 · 권한을 다루는 관리 스크립트와 Orca 연결 신청 · AI 로그인 흐름을 만들어 팀별 프로젝트가 Claude Code · Codex로 함께 작업하도록 구성"
-          - "관리 대시보드 : 서버 상태, AI 에이전트 세션과 모델별 · 사람별 사용량 · 남은 한도, 사람 · AI 로그인, 팀 · 프로젝트(GitLab 활동), 알림 · 설정, 이슈 · 애로사항, 아키텍처 7개 메뉴를 FastAPI + React로 구현"
-          - "운영 자동화 : 서버 · 토큰 · 입력 대기 감시 알림, 주간 사용량 리포트 메일, 5분 주기 자체 감시, 하루 한 번 기록 백업과 복원 절차, 관리 작업 감사 기록"
-          - "도입 설계 : 지식 축적 → 검토 · 승인 → 프로젝트 배포 구조와 13개 영역 100여 개 결정 질문을 선택지 · 장단점과 함께 정리해 회의 자료로 제공, 접속 · 운영 매뉴얼 작성"
+          - "공용 서버에 Orca와 GitLab을 구축하고 계정 · 팀 · 권한 관리와 접속 절차를 스크립트로 자동화"
+          - "서버 상태, 에이전트 세션, 사람별 사용량과 한도, GitLab 활동을 한 화면에서 보는 관리 대시보드 개발"
+          - "감시 알림, 주간 사용량 리포트, 백업 · 복원까지 운영 절차 구축"
       - name: 사내 HR · ESH RAG 챗봇
-        summary: 운영 중인 사내 인사규정 RAG 챗봇의 품질 · 보안 고도화와 환경 · 안전 · 보건 법령 안내 챗봇 확장 (2026.08 – 진행 중)
-        stack: [Python, RAG, Hybrid Search, BM25, Reranker, vLLM, FastAPI, Next.js, Docker]
+        summary: 운영 중인 사내 규정 · 법령 안내 챗봇의 품질 · 보안 고도화 (2026.08 - 진행 중)
+        stack: [Python, RAG, Hybrid Search, Reranker, vLLM, FastAPI, Next.js]
         bullets:
-          - "결함 · 보안 개선 : 정적 검토와 재현 테스트로 인증 · 파일 처리 · 스트리밍 · 상태 관리 문제를 찾아 배포 대상 10건 개선"
-          - "문서 검색 개선 : PDF 12종의 추출 결과를 검증하고, 조항 · 표 구조를 보존하는 청킹 비교 실험과 오프라인 평가 체계 구성"
-          - "모델 전환 · 회귀 통제 : 145문항 골든셋 평가로 정확도 99.3%, 중대 오답 · 무응답 0건, 2.9배 빠른 모델을 선정. 프롬프트 회귀는 배포 보류 후 재검증"
-          - "계산형 질문 분리 : 근속기간 · 휴가일수처럼 계산이 필요한 질문은 LLM이 직접 계산하지 않고 규정 조건 검색 → 계산 함수 산출로 분리, 평균 응답시간 약 10초 → 3초대"
-          - "ESH 확장 : HR RAG 엔진을 환경 · 안전 · 보건 법령 영역으로 재구성해 15개 기준 질의와 표현 변형 45건 전수 통과, 첫 질문 재작성 과정의 검색 왜곡 결함 수정"
+          - "145문항 골든셋으로 모델 전환: 정확도 99.3%, 속도 2.9배, 평균 응답 10초 → 3초대"
+          - "표 구조를 보존하는 청킹과 계산형 질문의 함수 처리로 오답 축소, 결함 · 보안 10건 개선"
+          - "HR 엔진을 ESH 법령 영역으로 확장해 기준 질의 45건 전수 통과"
 
 selected_projects:
-  - name: B-BOT · 부산 청년 공간 AI 챗봇
-    role: 개발 리드 (KT 디지털인재장학생 부산팀)
-    period: 2025.07 – 2025.08
-    stack: [Python, Flask, React, OpenAI API, RAG, Prompt Engineering, GitHub Pages, Render]
+  - name: 동넷 · 부산 교통약자 맞춤형 경로 추천
+    role: AI 팀장 (KT × 한국교통안전공단, 9인 팀)
+    period: 2026.06 - 2026.08
+    stack: [FastAPI, React, PostgreSQL, XGBRanker, SHAP, OSMnx, AWS ECS]
     bullets:
-      - "고객 협업 : 운영기관 · 지원기관 · KT와 대면 시연 및 발전 방향 회의 진행, 의견 수용 및 서비스 구체화"
-      - "전체 구현 : Frontend, Backend, 크롤러, 데이터 저장, RAG 응답 흐름을 단독으로 연결해 PoC 완성"
-      - "RAG 구조 설계 : 검색 결과 기반 컨텍스트 결합으로 응답 정확도 개선, 메타데이터 필터링 · 재랭킹으로 응답 오류율 18% 개선"
-      - "성과 : 18개 팀 중 최우수 프로젝트상 · 개인 최우수 디지털인재상 수상"
-    links:
-      - label: Live
-        url: https://kt-busan.github.io/busan-chatbot-frontend/
-      - label: GitHub
-        url: https://github.com/KT-Busan
-  - name: 동넷 · 부산 교통약자 맞춤형 경로 추천 서비스
-    role: AI 팀장 (KT × 한국교통안전공단 AI 기반 사회문제해결 프로젝트, 9인 팀)
-    period: 2026.06 – 2026.08
-    stack: [FastAPI, React, TypeScript, PostgreSQL, XGBRanker, LightGBM, SHAP, GeoPandas, OSMnx, AWS ECS, GitHub Actions]
-    bullets:
-      - "서비스 · 검증 : 사용자 조건과 교통 · 경사 · 시설 데이터를 결합, 6개 랭킹 모델과 경로 1,137개 · 평가 6,822개로 NDCG@3 0.9166 ~ 0.9596 확보"
-      - "운영 연결 : 지도 · 교통 API, 공간 데이터, AI 랭킹, Web 서비스를 하나의 배포 파이프라인으로 통합"
-      - "팀 리드 : 팀원 역량에 맞춰 작업을 나누고 주간 회의 · PR 리뷰로 진척 관리, 공단 회의에서 요구사항 확인 · 반영"
+      - "프로필 · 경사 · 시설 데이터를 결합한 경로 랭킹 모델로 NDCG@3 0.92 ~ 0.96 (경로 1,137개 · 평가 6,822개)"
+      - "지도 · 교통 API, 공간 데이터, AI 랭킹, 웹 서비스를 하나의 배포 파이프라인으로 통합"
     links:
       - label: Live
         url: https://dongnet.kr
       - label: GitHub
         url: https://github.com/llouis0622/KT-10
-  - name: 자영업자 조기 위험 예측 AI 시스템
-    role: 모델링 · 서비스
-    period: 2025.10 – 2025.12
-    stack: [Python, XGBoost, LightGBM, CatBoost, SHAP, Optuna, Hugging Face]
+  - name: B-BOT · 부산 청년 공간 AI 챗봇
+    role: 개발 리드 (KT 디지털인재장학생 부산팀)
+    period: 2025.07 - 2025.08
+    stack: [Python, Flask, React, OpenAI API, RAG]
     bullets:
-      - "문제 구조화 · 모델링 : 매출 · 이용 · 고객 변동 기반 Risk Score와 47개 피처 설계, 3개 모델 앙상블 · Optuna 최적화 적용"
-      - "성과 : Recall 68.2 → 85.7% (+17.5%p) · Precision 76.5 → 89.3% · AUC-ROC 0.912 → 0.964 · Accuracy 97.2%"
-      - "설명 가능성 : SHAP으로 상위 위험 요인의 기여도를 제시해 예측 결과를 현업 의사결정에 활용할 수 있게 구성, Hugging Face 배포"
+      - "프론트 · 백엔드 · 크롤러 · RAG를 단독으로 연결해 두 달 만에 PoC 완성, 응답 오류율 18% 개선"
+      - "18개 팀 중 최우수 프로젝트상, 개인 최우수 디지털인재상 수상"
+    links:
+      - label: Live
+        url: https://kt-busan.github.io/busan-chatbot-frontend/
+      - label: GitHub
+        url: https://github.com/KT-Busan
+  - name: 자영업자 조기 위험 예측 AI
+    role: 모델링 · 서비스
+    period: 2025.10 - 2025.12
+    stack: [XGBoost, LightGBM, CatBoost, SHAP, Optuna]
+    bullets:
+      - "47개 피처와 3개 모델 앙상블로 Recall 68.2 → 85.7%, AUC-ROC 0.912 → 0.964"
+      - "SHAP으로 위험 요인을 설명해 예측 결과를 의사결정에 쓸 수 있게 구성"
     links:
       - label: GitHub
         url: https://github.com/5-Sin-e-Kait/early_warning_ai_v2
 
 skills:
   - group: LLM / RAG
-    items: [RAG Architecture, Parent-Child Chunking, Hybrid Search, BM25, Vector Search, Reranking, Prompt Engineering, vLLM, LangChain]
-  - group: Knowledge / Ontology
-    items: [Ontology Modeling, RDF / RDFLib, SQL Parsing (SQLGlot), Rule-based Reasoning (Horn), Knowledge Graph UI (Cytoscape.js), Oracle Schema Analysis]
+    items: [RAG, Hybrid Search, Reranking, Prompt Engineering, vLLM]
+  - group: Knowledge
+    items: [Ontology Modeling, RDFLib, SQLGlot, Rule-based Reasoning]
   - group: Modeling
-    items: [Feature Engineering, Cross Validation, Ensemble, XGBoost, LightGBM, CatBoost, SHAP, Optuna, PyTorch, TensorFlow, PaddleOCR, TrOCR]
+    items: [XGBoost, LightGBM, SHAP, Optuna, PyTorch, PaddleOCR, TrOCR]
   - group: MLOps / Infra
-    items: [Workflow Engine Design, Label Studio, MLflow, ONNX, Docker Compose, GitHub Actions, GitLab, Grafana, Prometheus, AWS ECR/ECS/ALB, Benchmark & Regression Test Design]
-  - group: Agentic Engineering
-    items: [Claude Code, Codex, Orca, Agent Harness (Rules · Skills · Hooks), Multi-agent Review Workflow]
+    items: [Docker Compose, MLflow, Label Studio, ONNX, GitHub Actions, GitLab, AWS ECS]
   - group: Software
-    items: [Python, FastAPI, Flask, Oracle, PostgreSQL, SQLite, React, Next.js, TypeScript, Swift (macOS)]
+    items: [Python, FastAPI, PostgreSQL, Oracle, React, Next.js, TypeScript]
+  - group: Agent Tools
+    items: [Claude Code, Codex, Orca]
 
 research:
   - name: CS Lab 학부 연구원
     org: 경성대학교
-    period: 2024.09 – 현재
-    desc: AI 응용 연구 및 알고리즘 스터디 리드 · 논문 분석 및 모델 구조 재현
+    period: 2024.09 - 현재
+    desc: AI 응용 연구, 알고리즘 스터디 리드, 논문 분석과 모델 재현
   - name: AI&DB Lab 학부 연구원
     org: 경성대학교
-    period: 2022.02 – 2022.08
-    desc: DBMS / 쿼리 최적화 · 데이터 기반 성능 개선 방법론
+    period: 2022.02 - 2022.08
+    desc: DBMS 쿼리 최적화, 데이터 기반 성능 개선
 
 awards:
   - name: KT 디지털인재장학생
@@ -142,7 +126,7 @@ competitions:
 education:
   - school: 경성대학교
     degree: 소프트웨어학 학사 (주전공)
-    period: 2021 – 현재
+    period: 2021 - 현재
   - school: 경성대학교
     degree: AI수리학 학사 (복수전공)
-    period: 2024 – 현재
+    period: 2024 - 현재

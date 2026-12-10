@@ -1,4 +1,4 @@
-# GitHub Pages 배포 — master에 push 되면 Jekyll로 빌드해서 배포합니다.
+# GitHub Pages 배포 - master에 push 되면 Jekyll로 빌드해서 배포합니다.
 # (저장소 Settings → Pages → Source 가 "GitHub Actions" 로 자동 설정됩니다.)
 name: Deploy GitHub Pages
 
