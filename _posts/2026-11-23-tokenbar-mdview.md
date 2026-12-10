@@ -1,45 +1,34 @@
 ---
-title: "TokenBar와 MDView: 에이전트로 일하다 보니 필요해진 도구 둘"
-description: "한도가 언제 차는지 보여주는 메뉴바 앱, 그리고 에이전트가 쓴 문서를 읽기만 하는 Markdown 뷰어. 둘 다 내가 쓰려고 만들었다."
-category: 도구
-tags: [macOS, Swift, TokenBar, MDView, ClaudeCode, Codex]
+title: "TokenBar와 MDView: 필요해서 만든 도구 둘"
+description: "AI 구독 한도를 보여주는 메뉴바 앱과 읽기 전용 Markdown 뷰어."
+category: 만들기
+tags: [macOS, Swift, 도구]
 ---
 
-요즘 일의 대부분을 Claude Code와 Codex 세션 여러 개를 띄워 놓고 한다. 그러다 보니 불편한 지점이 두 군데 생겼고, 둘 다 작은 macOS 앱으로 해결했다.
+Claude Code와 Codex 세션을 여러 개 띄워 놓고 일하다 보니 불편한 지점이 두 군데 생겼다. 둘 다 작은 macOS 앱으로 풀었다.
 
 <!--more-->
 
-## TokenBar: 한도가 언제 차는가
+## TokenBar
 
-에이전트 세션을 여러 개 돌리면 5시간 한도가 생각보다 빨리 찬다. 터미널마다 들어가서 확인하는 게 번거로워서, 메뉴바 2줄로 보이게 했다.
+한도가 언제 차는지 메뉴바에서 바로 본다.
 
-```text
-C 18%  CPU 33%  RAM 83%  ↑9.0K
-G  0%  GPU 59%  DSK 51%  ↓8.0K
-```
+- Claude와 ChatGPT의 5시간 · 주간 한도, 리셋 시각, 시스템 상태 표시
+- 로그인 토큰은 읽기만 하고, 정해진 주소로만 보낸다.
+- 화면이 꺼지면 측정을 멈춘다.
 
-`C`는 Claude, `G`는 ChatGPT · Codex의 5시간 한도 사용률이다. 클릭하면 5시간 · 주간 한도와 리셋 시각, 시스템 상세가 펼쳐진다. 맨 앞의 슬라임은 CPU 사용률이 높을수록 빠르게 뛴다.
+[코드](https://github.com/llouis0622/tokenbar)
 
-만들면서 신경 쓴 건 기능보다 **상주하는 앱의 예의**였다.
+## MDView
 
-- **가볍게** : 평소에는 5초 주기 시스템 측정과 5분 주기 한도 조회만 돈다. 화면이 꺼지면 모두 멈추고, 드롭다운은 열 때 만들고 닫으면 해제한다.
-- **토큰은 읽기만** : CLI가 저장해 둔 로그인 토큰을 읽어 각 서비스의 사용량 API만 호출한다. 갱신하거나 저장하지 않는다.
-- **보낼 곳을 고정** : 허용 목록 밖 호스트와 HTTPS 이외 요청은 거부한다. 수신 포트를 열지 않고 외부 의존성도 없다.
-- **업데이트 검증** : 이 레포의 릴리스만 받아 체크섬 · 번들 ID · 버전 · 코드 서명을 확인한 뒤 교체한다.
+에이전트가 쓴 문서를 읽는 시간이 늘어서 만들었다.
 
-회사 AI 서버 대시보드에서 "사람별 남은 한도"를 보여주는 기능을 만들던 시기라, 같은 문제를 내 맥에서 먼저 풀어본 셈이다.
+- 원문을 절대 고치지 않는 읽기 전용 뷰어
+- 계정, 서버, 네트워크 없이 동작
+- 목차와 검색 지원
 
-## MDView: 읽기만 하는 뷰어
-
-에이전트와 일하면 내가 쓰는 문서보다 **읽는 문서**가 훨씬 많아진다. 설계 문서, 리뷰 보고서, 인계 노트. 에디터로 열면 실수로 고치게 되고, 미리보기는 목차와 검색이 아쉬웠다.
-
-그래서 원문을 절대 변경하지 않는 오프라인 뷰어를 만들었다. 계정 · 로그인 · 서버 · 네트워크가 필요 없고, 목차와 검색, 외부 편집기로 바꾼 문서를 다시 읽는 기능만 있다. Apple Silicon · Intel 공용 바이너리로 묶었다.
-
-README에는 되는 것만큼 **확인하지 못한 것**도 적었다. 실제 Intel 하드웨어와 최소 지원 버전에서는 실행해 보지 못했다는 것, Apple 공증을 받지 않았다는 것. 회사 프로젝트에서 "확인하지 않은 것을 같은 크기로 적는다"는 습관이 개인 도구에도 옮겨왔다.
+[코드](https://github.com/llouis0622/MDView)
 
 ## 덤
 
-비슷한 시기에 CSV · JSON Lines를 로컬에서 점검하는 [data-inspect-kit](https://github.com/llouis0622/data-inspect-kit)과, 쉬는 시간용 게임 10종 모음 [killing-time](https://llouis0622.github.io/killing-time/)도 만들었다.
-
-- TokenBar: [github.com/llouis0622/tokenbar](https://github.com/llouis0622/tokenbar)
-- MDView: [github.com/llouis0622/MDView](https://github.com/llouis0622/MDView)
+쉬는 시간용 게임 10종 모음 [killing-time](https://llouis0622.github.io/killing-time/)도 만들었다.

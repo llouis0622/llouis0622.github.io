@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 로그
-description: 일하고, 만들고, 공부한 것을 기록합니다.
+description: 한 일과 배운 것을 짧게 남깁니다.
 permalink: /log/
 ---
 {%- assign categories = site.posts | map: "category" | compact | uniq -%}
