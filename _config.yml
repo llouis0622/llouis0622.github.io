@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────
-#  LLouis — 오신의(Shinui Oh) 개인 홈페이지
+#  LLouis - 오신의(Shinui Oh) 개인 홈페이지
 #  GitHub Pages(Jekyll) 설정
 # ─────────────────────────────────────────────
 
@@ -71,5 +71,5 @@ exclude:
   - .bundle
   - .jekyll-cache
 
-# GitHub Pages 기본 테마(primer) 비활성화 — 이 사이트는 자체 레이아웃만 사용합니다.
+# GitHub Pages 기본 테마(primer) 비활성화 - 이 사이트는 자체 레이아웃만 사용합니다.
 theme: null

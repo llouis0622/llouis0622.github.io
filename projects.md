@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 프로젝트
-description: 서비스, 모델링, 지식베이스, 스터디까지 — 직접 만들고 운영한 것들
+description: 직접 만들고 운영한 것들
 permalink: /projects/
 ---
 {%- assign projects = site.data.projects | sort: "order" -%}
