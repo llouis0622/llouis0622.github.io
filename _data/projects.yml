@@ -1,9 +1,10 @@
 # ─────────────────────────────────────────────
 #  프로젝트 카드 데이터 — /projects/ 와 홈의 하이라이트가 이 파일을 읽습니다.
-#  featured: true 인 항목이 홈에 노출됩니다. (order 순 정렬)
+#  featured: true 인 항목이 홈에 노출됩니다. (order 순 정렬, 홈에는 앞의 4개)
+#  category "업무" = 동연에스엔티에서 직접 맡은 프로젝트 4개
 # ─────────────────────────────────────────────
 
-- name: 온톨로지 기반 제조 업무 지식 탐색 · 질의 시스템
+- name: Ontology · 업무 의미 작업대
   slug: ontology-engine
   tagline: 외래키 없는 ERP/MES 데이터베이스의 업무 의미를 복원하고, 근거 있는 답만 내놓는 질의 작업대
   period: 2026.09 – 진행 중
@@ -13,40 +14,58 @@
   order: 0
   stack: [FastAPI, Oracle, SQLite, SQLGlot, RDFLib, Cytoscape.js, Claude API]
   desc: >-
-    동연에스엔티 재직 중 담당. Oracle 287개 테이블 · 6,320개 컬럼과 PL/SQL · MES 소스를 분석해
-    업무 객체 · 관계 후보를 추출하고, 17개 업무 개념 중심의 지식 그래프와 사전 검증된 조회 · 실행 게이트,
-    Horn 규칙 추론, 관리자 승인 · 변경 이력을 갖춘 질의 시스템으로 구현했습니다. 약 157만 행의 승인 데이터를
-    반입해 원천 기록과 조회 근거를 함께 제시합니다.
+    회사 DB의 표 · 칸을 업무 개념과 관계로 정리해 사람이 탐색 · 검토하고, 승인된 자료에 질문해 답의
+    원천과 판단 근거를 확인하는 작업대. Oracle 287개 테이블 · 6,320개 컬럼에서 업무 객체 · 관계 후보를
+    추출해 17개 업무 개념 지도로 올리고, 35개 테이블 · 약 157만 행의 승인 데이터와 고정 읽기 계약,
+    Horn 규칙 추론, 제안 · 검토 · 리비전 이력으로 답합니다. 회사별 도메인 패키지로 범용화해 가명 합성
+    두 번째 회사의 질문 14문도 기대대로 동작합니다.
   links: []
 
-- name: PINN 기반 안전벨트 공정 Physical AI 실증
-  slug: pinn-physical-ai
-  tagline: 물리 법칙 + 실측 데이터로 품질을 예측하고, 작업자 승인형 Agent로 공정에 되돌리는 폐루프
+- name: OCR MLOps 플랫폼
+  slug: ocr-mlops
+  tagline: 라벨링부터 학습 · 평가 · 비교 · 승격까지 노드로 이어 돌리는 사내망 MLOps 플랫폼
   period: 2026.10 – 진행 중
-  role: PINN · Physical AI Agent · 모델 검증 · OT 연계
+  role: 플랫폼 설계 · 백엔드 · 실행 엔진 · 프론트엔드
+  category: 업무
+  featured: true
+  order: 0.5
+  stack: [FastAPI, PostgreSQL, Next.js, React Flow, Label Studio, MLflow, PaddleOCR, TrOCR, ONNX, Docker Compose]
+  desc: >-
+    AI 개발자가 아니어도 모델 · 학습 방법 · 옵티마이저 · 검증 방법을 노드로 골라 잇는 플랫폼. 노드 선언 37종 ·
+    실행 프로그램 34종, 노드 시험 → 연결 검증 → 승인 → 실행 순서, 망을 차단한 학습 컨테이너, 독립 평가와
+    같은 잣대 비교, ONNX 변환 → 승격 승인 → 내부망 서빙까지 구현했습니다. 공용 GPU 서버에서 Detection +
+    TrOCR 전체 흐름을 완주했고 자동 시험 2,500여 건으로 회귀를 막습니다.
+  links: []
+
+- name: AI 서버 구축 · 전사 AI 협업 플랫폼
+  slug: ai-server
+  tagline: Orca · Claude Code · Codex 공용 서버와 GitLab, 관리 대시보드
+  period: 2026.10 – 진행 중
+  role: 서버 구축 · 대시보드 개발 · 운영 설계
   category: 업무
   featured: false
   order: 4
-  stack: [PINN, PI-LAM, Physical AI Agent, Digital Twin, 제조 시계열, PLC/OT 연계]
+  stack: [Orca, Claude Code, Codex, GitLab, FastAPI, React, TypeScript, SQLite, Linux]
   desc: >-
-    안전벨트 제조 · 조립 공정 융합데이터 수집 및 실증 기술개발 국가 과제. 13개 실증 공정의 CTQ · 물리 변수 ·
-    제어 변수를 정의하고, 제품 · Cycle 단위 데이터 동기화와 State–Action–Result–Reward 구조의 Action
-    Dataset 설계에 참여하고 있습니다.
+    여러 팀이 같은 서버에서 AI 에이전트로 작업하도록 공용 AI 서버와 GitLab을 구축했습니다. 계정 · 팀 ·
+    프로젝트 · 권한 관리 스크립트와 연결 신청 흐름을 만들고, 서버 상태 · 에이전트 세션 · 모델별 · 사람별
+    사용량과 한도 · GitLab 활동 · 알림 · 이슈를 한 화면에서 보는 관리 대시보드를 개발했습니다. 주간 사용량
+    리포트, 자체 감시, 백업 · 복원까지 운영 절차를 갖췄습니다.
   links: []
 
-- name: 전사 AI 업무 플랫폼 · 지식 관리 체계
-  slug: ai-platform
-  tagline: Orca · Claude Code · Codex 기반 프로젝트별 AI 협업 환경과 지식 자산화 구조
-  period: 2026.10 – 진행 중
-  role: 구조 설계 · 의사결정 문서화
+- name: 사내 HR · ESH RAG 챗봇
+  slug: dy-chatbot
+  tagline: 온프레미스 LLM 기반 사내 규정 · 법령 안내 챗봇 고도화
+  period: 2026.08 – 진행 중
+  role: 품질 · 보안 · 모델 전환
   category: 업무
   featured: false
   order: 5
-  stack: [Orca, Claude Code, Codex, GitLab, PostgreSQL, pgvector, Docker Compose]
+  stack: [vLLM, Hybrid Search, Reranker, FastAPI, Next.js, Docker, Nginx]
   desc: >-
-    회사 AI 서버에서 여러 프로젝트를 운영하면서 사용 현황을 확인하고, 프로젝트 경험을 전사 공통 자산으로
-    발전시키는 구조를 설계했습니다. Git을 공통 자산의 원본으로, PostgreSQL을 운영 데이터 중심으로 두고,
-    13개 영역 100여 개의 결정 질문을 선택지와 함께 정리해 회의 자료로 제공했습니다.
+    145문항 골든셋으로 모델 전환 벤치마크(정확도 99.3%, 2.9배 속도), 표 구조를 보존하는 청킹,
+    계산형 질문의 결정론 처리, 배포 전 회귀 게이트를 구성했습니다. HR 엔진을 ESH 법령 영역으로
+    확장해 45건 전수 검증을 통과했습니다.
   links: []
 
 - name: 동넷
@@ -91,39 +110,26 @@
 - name: 자영업자 조기경보 AI
   slug: early-warning
   tagline: 카드 거래 데이터로 폐업 위험을 3 ~ 6개월 전에 예측
-  period: 2025.12
+  period: 2025.10 – 2025.12
   role: 모델링 · 피처 설계 · 배포
   category: 모델링
   featured: false
   order: 3
-  stack: [XGBoost, LightGBM, CatBoost, SHAP, Optuna, SMOTE]
+  stack: [XGBoost, LightGBM, CatBoost, SHAP, Optuna, SMOTE, FastAPI, React]
   desc: >-
     매출 · 이용 · 고객 변동 기반 Risk Score와 47개 피처를 설계하고 3개 모델 앙상블과 Optuna 최적화로
-    Recall 68.2 → 85.7%, AUC-ROC 0.912 → 0.964를 달성했습니다. SHAP으로 위험 요인을 설명해
-    현업 의사결정에 쓸 수 있게 구성했습니다.
+    Recall 68.2 → 85.7%, AUC-ROC 0.912 → 0.964를 달성했습니다. SHAP으로 위험 요인을 설명하고,
+    진단 · 벤치마크 · 개선안을 보여주는 웹 플랫폼으로 묶었습니다.
   links:
-    - label: GitHub
+    - label: 모델
       url: https://github.com/5-Sin-e-Kait/early_warning_ai_v2
-
-- name: 사내 HR · ESH RAG 챗봇
-  slug: dy-chatbot
-  tagline: 온프레미스 LLM 기반 사내 규정 · 법령 안내 챗봇 고도화
-  period: 2026.08 – 진행 중
-  role: AI 연구원 · 품질 · 보안 · 모델 전환
-  category: 업무
-  featured: false
-  order: 6
-  stack: [vLLM, Hybrid Search, Reranker, FastAPI, Next.js, Docker, Nginx]
-  desc: >-
-    동연에스엔티 재직 중 담당. 145문항 골든셋으로 모델 전환 벤치마크(정확도 99.3%, 2.9배 속도),
-    표 구조를 보존하는 청킹, 계산형 질문의 결정론 처리, 배포 전 회귀 게이트를 구성했습니다.
-    HR 엔진을 ESH 법령 영역으로 확장해 45건 전수 검증을 통과했습니다.
-  links: []
+    - label: 플랫폼
+      url: https://github.com/5-Sin-e-Kait/safety-store
 
 - name: AIology
   slug: aiology
   tagline: 처음 배우는 사람이 한 페이지로 인공지능을 완주하도록 쓴 책
-  period: 2026.09
+  period: 2026.09 – 진행 중
   role: 집필 · 코드랩
   category: 지식베이스
   featured: true
@@ -139,41 +145,73 @@
     - label: GitHub
       url: https://github.com/llouis0622/AI
 
-- name: All of AI
-  slug: all-of-ai
-  tagline: 인공지능 전 영역을 체계적으로 정리한 지식베이스
-  period: 2026.03 – 2026.05
-  role: 집필 · VitePress
-  category: 지식베이스
+- name: TokenBar
+  slug: tokenbar
+  tagline: Claude · ChatGPT 구독 한도와 시스템 상태를 메뉴바 2줄로 보여주는 macOS 앱
+  period: 2026.11
+  role: 1인 개발
+  category: 도구
   featured: false
-  order: 6.5
-  stack: [VitePress, KaTeX, Mermaid, GitHub Actions]
+  order: 6
+  stack: [Swift, macOS, Menu Bar]
   desc: >-
-    인공지능 기초 → 머신러닝 · 딥러닝 → 생성 모델 · LLM → 강화학습 → 에이전트 → AI 수학 · CS 기초까지
-    12개 Chapter · 28개 Lecture로 정리했습니다.
+    에이전트로 일하다 보면 한도가 언제 차는지가 제일 궁금해서 만든 네이티브 앱. 5시간 · 주간 한도와
+    리셋 시각, CPU · GPU · RAM · 디스크 · 네트워크를 한눈에 보여줍니다. 토큰은 읽기만 하고 허용 목록
+    호스트로만 보내며, 업데이트는 체크섬 · 코드 서명을 확인한 뒤 교체합니다.
   links:
-    - label: 읽기
-      url: https://llouis0622.github.io/all-of-ai/
     - label: GitHub
-      url: https://github.com/llouis0622/all-of-ai
+      url: https://github.com/llouis0622/tokenbar
 
-- name: Algorithm Deep Dive
-  slug: algorithm-deep-dive
-  tagline: 프로그래머스 기준 20 Chapter 알고리즘 스터디 자료
-  period: 2023.12 – 2026.07
-  role: 스터디 리드 · 자료 제작
-  category: 스터디
+- name: MDView
+  slug: mdview
+  tagline: 원문을 변경하지 않는 macOS용 오프라인 Markdown 뷰어
+  period: 2026.10
+  role: 1인 개발
+  category: 도구
+  featured: false
+  order: 6.2
+  stack: [Swift, macOS, Universal Binary]
+  desc: >-
+    에이전트가 쓴 문서를 읽는 시간이 늘어서 만든 읽기 전용 뷰어. 계정 · 서버 · 네트워크 없이 동작하고,
+    목차 · 검색 · 다시 읽기를 지원합니다. Apple Silicon · Intel 공용으로 배포합니다.
+  links:
+    - label: GitHub
+      url: https://github.com/llouis0622/MDView
+
+- name: data-inspect-kit
+  slug: data-inspect-kit
+  tagline: CSV · JSON Lines · 데이터셋 폴더를 로컬에서 점검하는 표준 라이브러리 CLI 모음
+  period: 2026.11
+  role: 1인 개발
+  category: 도구
+  featured: false
+  order: 6.4
+  stack: [Python, Standard Library]
+  desc: >-
+    행 · 열 수와 깨진 레코드 위치, 빈 칸 통계, CSV → JSONL 변환, 키 · 타입 분포, 재현 가능한 표본 추출,
+    파일 목록 해시와 중복 파일 찾기까지 여덟 개 명령. 외부 의존성 없이 표준 입력도 받습니다.
+  links:
+    - label: GitHub
+      url: https://github.com/llouis0622/data-inspect-kit
+
+- name: killing-time
+  slug: killing-time
+  tagline: 잠깐의 여유를 위한 작은 게임방, 게임 10종
+  period: 2026.11
+  role: 1인 개발
+  category: 토이
   featured: false
   order: 7
-  stack: [Python, C++]
+  stack: [Vanilla JS, GitHub Pages]
   desc: >-
-    경성대 CSLab 부원 대상 알고리즘 · 코딩테스트 스터디. 기초 코드 작성부터 DP Advanced,
-    Union-Find/MST, 플로이드/다익스트라, KMP/Trie까지 챕터별 강의 자료와 문제 풀이를 정리했습니다.
+    2048 · 수박게임 · 퀸즈 · 블록 퍼즐 · 미니 스도쿠 · 숫자 잇기 · 지뢰찾기 · 노노그램 · 카드 짝맞추기 ·
+    15 퍼즐. 스도쿠 · 퀸즈 · 노노그램은 생성 시 유일해를 검사하고, 수박게임은 원 충돌 · 중력 시뮬레이션을
+    직접 구현했습니다.
   links:
+    - label: Play
+      url: https://llouis0622.github.io/killing-time/
     - label: GitHub
-      url: https://github.com/llouis0622/Algorithm_Deep_Dive
-    - label: 스터디 규칙
-      url: https://github.com/llouis0622/algorithm_study_for_ksu_cslab
+      url: https://github.com/llouis0622/killing-time
 
 - name: Queenz
   slug: queenz
@@ -193,6 +231,22 @@
     - label: GitHub
       url: https://github.com/llouis0622/Queenz
 
+- name: Algorithm Deep Dive
+  slug: algorithm-deep-dive
+  tagline: 프로그래머스 기준 20 Chapter 알고리즘 스터디 자료
+  period: 2023.12 – 2026.07
+  role: 스터디 리드 · 자료 제작
+  category: 스터디
+  featured: false
+  order: 9
+  stack: [Python, C++]
+  desc: >-
+    경성대 CSLab 부원 대상 알고리즘 · 코딩테스트 스터디. 기초 코드 작성부터 DP Advanced,
+    Union-Find/MST, 플로이드/다익스트라, KMP/Trie까지 챕터별 강의 자료와 문제 풀이를 정리했습니다.
+  links:
+    - label: 스터디 저장소
+      url: https://github.com/KSU-CSLab/Algorithm_Study
+
 - name: AI Paper Review
   slug: ai-paper-review
   tagline: 인공지능 논문 정리 및 구현
@@ -200,14 +254,12 @@
   role: 논문 분석 · 재현
   category: 스터디
   featured: false
-  order: 9
+  order: 10
   stack: [PyTorch, NumPy]
   desc: >-
     Turing Test · Perceptron · Backpropagation · HMM · SVM · AdaBoost · LSTM · Random Forest 등
     고전부터 Transformer 계열까지, 논문의 핵심 아이디어와 구현을 함께 정리합니다.
-  links:
-    - label: GitHub
-      url: https://github.com/llouis0622/AI_Paper_Review
+  links: []
 
 - name: CSLab WebPage
   slug: cslab-web
@@ -216,7 +268,7 @@
   role: 팀 프로젝트 · 백엔드 · 챗봇
   category: 서비스
   featured: false
-  order: 10
+  order: 11
   stack: [React, Spring Boot, FastAPI, PyTorch, Docker]
   desc: >-
     게시판 · YouTube API · 회원 관리 · 월별 캘린더 · 로그인 · 챗봇 기능을 갖춘 연구실 웹페이지.
