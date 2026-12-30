@@ -30,7 +30,10 @@ index.md resume.md projects.md log.md 404.md  페이지
 
 ## 이력서 · 프로젝트 수정
 
-- 이력서 내용은 `_data/resume.yml` 만 수정하면 됩니다. (경력 · 프로젝트 · 스킬 · 수상 · 학력)
+- 이력서는 이 사이트 한 곳에서만 관리합니다. 내용은 `_data/resume.yml` 만 수정하면 됩니다. (경력 · 프로젝트 · 도구 · 스킬 · 수상 · 학력)
+- `resume.yml` 의 `highlights` 는 이력서 상단과 홈의 '한눈에 보기'가 함께 읽습니다.
+- 사진은 `assets/img/profile.jpg`(이력서, 세로)와 `assets/img/avatar.jpg`(홈, 정사각형)입니다. 같은 이름으로 바꿔 넣으면 됩니다.
+- `/resume/` 의 「PDF로 저장 · 인쇄」로 A4 PDF를 만듭니다.
 - 프로젝트 카드는 `_data/projects.yml` 에 항목을 추가하고, 홈에 노출하려면 `featured: true` 로 두세요.
 - 현재 소속 · 하는 일은 `_data/profile.yml` 의 `now` 항목입니다.
 
