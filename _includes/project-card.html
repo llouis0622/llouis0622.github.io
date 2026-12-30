@@ -23,7 +23,12 @@
   {%- if pr.links and pr.links.size > 0 -%}
     <div class="project-card__links">
       {%- for l in pr.links -%}
+        {%- assign first = l.url | slice: 0 -%}
+        {%- if first == "/" -%}
+        <a class="btn btn--ghost btn--sm" href="{{ l.url | relative_url }}">{{ l.label }} <span aria-hidden="true">→</span></a>
+        {%- else -%}
         <a class="btn btn--ghost btn--sm" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <span aria-hidden="true">↗</span></a>
+        {%- endif -%}
       {%- endfor -%}
     </div>
   {%- endif -%}

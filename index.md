@@ -1,5 +1,6 @@
 ---
 layout: home
-title: LLouis · 오신의
+title: 오신의 · AI Engineer
 permalink: /
+image: /assets/img/avatar.jpg
 ---

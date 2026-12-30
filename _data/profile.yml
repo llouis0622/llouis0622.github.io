@@ -3,10 +3,12 @@ name: 오신의
 name_en: Shinui Oh
 handle: LLouis
 role: AI Engineer
-headline: 근거 있는 답만 내놓는 AI를 만듭니다.
+# fields: 직무 옆에 붙는 분야. 홈과 이력서 머리, 브라우저 제목에 함께 나옵니다.
+fields: Enterprise AI · Knowledge Engineering · MLOps
+headline: 기업의 데이터로 일하는 AI를 만듭니다.
 intro: >-
-  회사 데이터를 지식으로 바꾸고, 그 위에서 일하는 AI를 설계부터 운영까지 직접 만드는
-  엔지니어입니다. RAG 챗봇, 온톨로지 질의 시스템, MLOps 플랫폼을 만들었습니다.
+  제조 현장의 데이터를 바탕으로 질문에 답하고 업무를 돕는 AI 시스템을 설계하고 운영합니다.
+  사내 규정 검색, 온톨로지 기반 질의, OCR 학습 플랫폼과 AI 개발 환경을 만들었습니다.
 location: Busan, Republic of Korea
 email: llouis0622@gmail.com
 # avatar: 홈과 검색 카드에 쓰는 정사각형 사진 · photo: 이력서에 쓰는 세로 증명사진
@@ -19,10 +21,10 @@ now:
   title: AI 연구원
   since: 2026.08
   focus:
-    - "Ontology: Claude가 쓴 SQL을 서버가 검사해 근거와 함께 답하는 질의 시스템"
-    - "OCR MLOps: 라벨링부터 승격까지 노드로 잇는 사내 MLOps 플랫폼, 운영 인수 준비"
-    - "AI 서버: 팀별 Orca 서버와 GitLab, 관리 대시보드 구축 · 운영"
-    - "HR · ESH 챗봇: 사내 규정 · 법령 RAG 챗봇 고도화"
+    - "Ontology: 업무 지표의 계산 기준을 정리하고, Claude가 쓴 SQL을 실행 전에 검사하는 질의 시스템"
+    - "OCR MLOps: 라벨링부터 학습 · 평가 · 승격까지 잇는 사내 플랫폼, 운영 인수 준비"
+    - "AI 서버: 여러 팀이 쓰는 AI 개발 환경과 관리 대시보드 구축 · 운영"
+    - "HR · ESH 챗봇: 사내 규정 · 법령 검색 챗봇의 평가와 응답 속도 개선"
 
 # contact 숫자가 있는 항목은 그 순서대로 이력서 머리의 연락처에도 나옵니다. (display 가 화면에 보이는 글자)
 links:

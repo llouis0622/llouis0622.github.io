@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 이력서
-description: 오신의(Shinui Oh) · AI Engineer · LLM & RAG
+description: 오신의(Shinui Oh) · AI Engineer · Enterprise AI, Knowledge Engineering, MLOps
 permalink: /resume/
 body_class: is-resume
 image: /assets/img/avatar.jpg
@@ -18,6 +18,7 @@ image: /assets/img/avatar.jpg
       <p class="eyebrow">Resume · 업데이트 {{ r.updated | date: "%Y.%m.%d" }}</p>
       <h1 class="resume__name">{{ p.name }} <span class="resume__name-en">{{ p.name_en }}</span></h1>
       <p class="resume__role">{{ p.role }} · {{ p.now.company }} {{ p.now.team }} {{ p.now.title }}</p>
+      {%- if p.fields -%}<p class="resume__fields">{{ p.fields }}</p>{%- endif -%}
       <p class="resume__tagline">{{ p.headline }}</p>
     </div>
     <dl class="resume__contacts">
@@ -38,7 +39,7 @@ image: /assets/img/avatar.jpg
     <p class="resume__summary">{{ r.profile.summary }}</p>
     <ul class="resume__facts">
       {%- for h in r.highlights -%}
-      <li><span class="resume__fact-num">{{ h.num }}<small>{{ h.unit }}</small></span><span class="resume__fact-label">{{ h.label }}</span></li>
+      <li><span class="resume__fact-num{% unless h.unit %} resume__fact-num--text{% endunless %}">{% if h.prefix %}<small class="resume__fact-prefix">{{ h.prefix }}</small>{% endif %}{{ h.num }}{% if h.unit %}<small>{{ h.unit }}</small>{% endif %}</span><span class="resume__fact-label">{{ h.label }}</span></li>
       {%- endfor -%}
     </ul>
   </section>
@@ -102,13 +103,16 @@ image: /assets/img/avatar.jpg
       {%- for s in r.side_projects -%}
       <li>
         <div class="resume__entry-head">
-          <h3 class="resume__h4">
-            {%- if s.url -%}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }} <span class="no-print" aria-hidden="true">↗</span></a>{%- else -%}{{ s.name }}{%- endif -%}
-          </h3>
+          <h3 class="resume__h4">{{ s.name }}</h3>
           <span class="resume__period">{{ s.period }}</span>
         </div>
         <p class="resume__sub">{{ s.desc }}</p>
         {%- if s.stack -%}<p class="resume__stack">{{ s.stack | join: " · " }}</p>{%- endif -%}
+        {%- if s.links -%}
+        <p class="resume__links">
+          {%- for l in s.links -%}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <span class="no-print" aria-hidden="true">↗</span><span class="print-only">{{ l.url | remove: "https://" }}</span></a>{%- endfor -%}
+        </p>
+        {%- endif -%}
       </li>
       {%- endfor -%}
     </ul>
@@ -142,14 +146,17 @@ image: /assets/img/avatar.jpg
         <h3 class="resume__h3 resume__h3--sm">수상</h3>
         <ul class="resume__plain">
           {%- for x in r.awards -%}
-          <li><strong>{{ x.name }}</strong> · {{ x.org }} <span class="muted">{{ x.year }}</span></li>
+          <li><strong>{{ x.name }}</strong>{% if x.note %} ({{ x.note }}){% endif %} · {{ x.org }} <span class="muted">{{ x.year }}</span></li>
           {%- endfor -%}
         </ul>
-        <h3 class="resume__h3 resume__h3--sm">대회</h3>
+        <h3 class="resume__h3 resume__h3--sm">대회 참가</h3>
         <ul class="resume__plain">
           {%- for x in r.competitions -%}
-          <li><strong>{{ x.name }}</strong> · {{ x.result }} <span class="muted">{{ x.year }}</span></li>
+          <li><strong>{{ x.name }}</strong> · {{ x.result }}{% if x.year %} <span class="muted">{{ x.year }}</span>{% endif %}</li>
           {%- endfor -%}
+          {%- if r.competitions_note -%}
+          <li class="muted">{% if r.competitions_url %}<a href="{{ r.competitions_url }}" target="_blank" rel="noopener">{{ r.competitions_note }}</a>{% else %}{{ r.competitions_note }}{% endif %}</li>
+          {%- endif -%}
         </ul>
       </div>
     </div>
