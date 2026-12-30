@@ -4,37 +4,43 @@ title: 이력서
 description: 오신의(Shinui Oh) · AI Engineer · LLM & RAG
 permalink: /resume/
 body_class: is-resume
+image: /assets/img/avatar.jpg
 ---
 {%- assign r = site.data.resume -%}
 {%- assign p = site.data.profile -%}
+{%- assign contacts = p.links | where_exp: "l", "l.contact" | sort: "contact" -%}
 
 <article class="container resume">
 
   <header class="resume__header">
-    <div class="resume__id">
-      <img class="avatar avatar--lg" src="{{ p.avatar }}" alt="{{ p.name }} 프로필 사진" width="88" height="88">
-      <div>
-        <p class="eyebrow">Resume · 업데이트 {{ r.updated | date: "%Y.%m.%d" }}</p>
-        <h1 class="resume__name">{{ p.name }} <span class="resume__name-en">{{ p.name_en }}</span></h1>
-        <p class="resume__role">{{ p.role }} · {{ p.now.company }} {{ p.now.team }} {{ p.now.title }}</p>
-        <p class="resume__tagline">{{ p.headline }}</p>
-      </div>
+    <img class="resume__photo" src="{{ p.photo | relative_url }}" alt="{{ p.name }} 증명사진" width="132" height="170">
+    <div class="resume__intro">
+      <p class="eyebrow">Resume · 업데이트 {{ r.updated | date: "%Y.%m.%d" }}</p>
+      <h1 class="resume__name">{{ p.name }} <span class="resume__name-en">{{ p.name_en }}</span></h1>
+      <p class="resume__role">{{ p.role }} · {{ p.now.company }} {{ p.now.team }} {{ p.now.title }}</p>
+      <p class="resume__tagline">{{ p.headline }}</p>
     </div>
-    <div class="resume__contacts">
-      <a href="mailto:{{ p.email }}">{{ p.email }}</a>
-      <a href="https://github.com/llouis0622" target="_blank" rel="noopener">github.com/llouis0622</a>
-      <a href="https://www.linkedin.com/in/llouis0622/" target="_blank" rel="noopener">linkedin.com/in/llouis0622</a>
-      <a href="https://llouis.notion.site/resume" target="_blank" rel="noopener">llouis.notion.site/resume</a>
-    </div>
+    <dl class="resume__contacts">
+      {%- for c in contacts -%}
+      <div><dt>{{ c.label }}</dt><dd><a href="{{ c.url }}"{% unless c.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ c.display }}</a></dd></div>
+      {%- endfor -%}
+      <div><dt>Web</dt><dd><a href="{{ '/' | absolute_url }}">{{ site.url | remove: "https://" }}</a></dd></div>
+      <div><dt>Location</dt><dd>{{ p.location }}</dd></div>
+    </dl>
     <div class="resume__tools no-print">
-      <button class="btn btn--ghost btn--sm" type="button" onclick="window.print()">PDF로 저장 · 인쇄</button>
-      <a class="btn btn--ghost btn--sm" href="https://llouis.notion.site/resume" target="_blank" rel="noopener">Notion에서 보기 <span aria-hidden="true">↗</span></a>
+      <button class="btn btn--primary btn--sm" type="button" onclick="window.print()">PDF로 저장 · 인쇄</button>
+      <a class="btn btn--ghost btn--sm" href="{{ '/projects/' | relative_url }}">프로젝트 전체 보기</a>
     </div>
   </header>
 
   <section class="resume__section">
     <h2 class="resume__h2">Profile</h2>
     <p class="resume__summary">{{ r.profile.summary }}</p>
+    <ul class="resume__facts">
+      {%- for h in r.highlights -%}
+      <li><span class="resume__fact-num">{{ h.num }}<small>{{ h.unit }}</small></span><span class="resume__fact-label">{{ h.label }}</span></li>
+      {%- endfor -%}
+    </ul>
   </section>
 
   <section class="resume__section">
@@ -50,7 +56,10 @@ body_class: is-resume
       </div>
       {%- for pj in job.projects -%}
       <div class="resume__project">
-        <h4 class="resume__h4">{{ pj.name }}</h4>
+        <div class="resume__entry-head">
+          <h4 class="resume__h4">{{ pj.name }}</h4>
+          {%- if pj.period -%}<span class="resume__period">{{ pj.period }}</span>{%- endif -%}
+        </div>
         {%- if pj.summary -%}<p class="resume__sub">{{ pj.summary }}</p>{%- endif -%}
         {%- if pj.stack -%}<p class="resume__stack">{{ pj.stack | join: " · " }}</p>{%- endif -%}
         <ul class="resume__bullets">
@@ -65,7 +74,7 @@ body_class: is-resume
   <section class="resume__section">
     <h2 class="resume__h2">Selected Projects</h2>
     {%- for pj in r.selected_projects -%}
-    <div class="resume__entry">
+    <div class="resume__entry resume__entry--compact">
       <div class="resume__entry-head">
         <div>
           <h3 class="resume__h3">{{ pj.name }}</h3>
@@ -79,12 +88,32 @@ body_class: is-resume
       </ul>
       {%- if pj.links -%}
       <p class="resume__links">
-        {%- for l in pj.links -%}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>{%- endfor -%}
+        {%- for l in pj.links -%}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <span class="no-print" aria-hidden="true">↗</span><span class="print-only">{{ l.url | remove: "https://" }}</span></a>{%- endfor -%}
       </p>
       {%- endif -%}
     </div>
     {%- endfor -%}
   </section>
+
+  {%- if r.side_projects -%}
+  <section class="resume__section">
+    <h2 class="resume__h2">Tools &amp; Writing</h2>
+    <ul class="resume__side">
+      {%- for s in r.side_projects -%}
+      <li>
+        <div class="resume__entry-head">
+          <h3 class="resume__h4">
+            {%- if s.url -%}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }} <span class="no-print" aria-hidden="true">↗</span></a>{%- else -%}{{ s.name }}{%- endif -%}
+          </h3>
+          <span class="resume__period">{{ s.period }}</span>
+        </div>
+        <p class="resume__sub">{{ s.desc }}</p>
+        {%- if s.stack -%}<p class="resume__stack">{{ s.stack | join: " · " }}</p>{%- endif -%}
+      </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+  {%- endif -%}
 
   <section class="resume__section">
     <h2 class="resume__h2">Technical Skills</h2>
@@ -135,7 +164,7 @@ body_class: is-resume
     </ul>
   </section>
 
-  <section class="resume__section">
+  <section class="resume__section no-print">
     <h2 class="resume__h2">Links</h2>
     <ul class="resume__plain resume__plain--inline">
       {%- for l in p.links -%}

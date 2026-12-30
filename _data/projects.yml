@@ -10,9 +10,9 @@
   category: 업무
   featured: true
   order: 0
-  stack: [FastAPI, Oracle, SQLGlot, RDFLib]
+  stack: [FastAPI, Oracle, SQLGlot, Claude API]
   desc: >-
-    외래키가 없는 287개 테이블에서 업무 객체와 관계를 복원해 17개 업무 개념 지도로 만들고, 검증된 조회로만 답합니다.
+    외래키가 없는 287개 테이블에서 업무 객체와 관계를 복원해 17개 업무 개념 지도로 만들고, Claude가 쓴 SQL은 서버 검사를 통과해야 실행됩니다.
   links: []
 
 - name: OCR MLOps 플랫폼
@@ -25,12 +25,12 @@
   order: 0.5
   stack: [FastAPI, Next.js, Label Studio, MLflow, ONNX]
   desc: >-
-    학습 스크립트를 고치는 대신 노드 37종을 화면에서 잇고, 사람이 승인해야 실행됩니다.
+    학습 스크립트를 고치는 대신 노드 37종을 화면에서 잇고, 사람이 승인해야 실행됩니다. 예시 흐름과 다음 노드 추천으로 처음 쓰는 사람도 시작할 수 있습니다.
   links: []
 
-- name: AI 서버 구축
+- name: AI 서버 구축 · 운영
   slug: ai-server
-  tagline: Orca 공용 AI 서버와 GitLab, 관리 대시보드
+  tagline: 팀별 Orca 서버와 GitLab, 관리 대시보드
   period: 2026.10 - 진행 중
   role: 서버 구축 · 대시보드 개발
   category: 업무
@@ -38,7 +38,7 @@
   order: 4
   stack: [Orca, Claude Code, Codex, GitLab]
   desc: >-
-    여러 팀이 같은 서버에서 AI 에이전트로 일하도록 서버와 GitLab을 세우고, 사용량과 한도를 보는 대시보드를 만들었습니다.
+    여러 팀이 AI 에이전트로 일하도록 팀마다 Orca 서버를 나누고, 사용량과 한도, 자원을 보는 대시보드와 알림을 만들었습니다.
   links: []
 
 - name: 사내 HR · ESH RAG 챗봇
@@ -121,6 +121,32 @@
       url: https://llouis0622.github.io/AI/
     - label: GitHub
       url: https://github.com/llouis0622/AI
+
+- name: Coffee & Code
+  slug: coffee-and-code
+  tagline: Claude와 GPT 코딩 에이전트를 한 화면에서 쓰는 macOS 앱
+  period: 2026.12 - 진행 중
+  role: 1인 개발
+  category: 도구
+  featured: false
+  order: 5.6
+  stack: [Tauri 2, Rust, Svelte 5, SQLite]
+  desc: >-
+    레포별로 대화를 여러 개 띄우고, 각 에이전트가 지금 하는 일을 사이드바에서 봅니다. 터미널, Git, 내장 브라우저를 한 창에 담았습니다.
+  links: []
+
+- name: 에이전트 하네스
+  slug: agent-harness
+  tagline: Claude Code와 Codex에서 함께 쓰는 작업 틀
+  period: 2026.11 - 진행 중
+  role: 1인 개발
+  category: 도구
+  featured: false
+  order: 5.8
+  stack: [Claude Code, Codex, Python]
+  desc: >-
+    목표와 완료 기준만 맡기고 스스로 검증하게 합니다. 되돌릴 수 없는 일만 훅으로 막습니다.
+  links: []
 
 - name: TokenBar
   slug: tokenbar

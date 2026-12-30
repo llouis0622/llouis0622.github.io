@@ -325,37 +325,76 @@ button.chip:hover { color: var(--text); border-color: var(--border-strong); }
 .prose kbd { font-family: var(--font-mono); font-size: .8em; padding: 2px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 6px; }
 
 /* ── 이력서 ────────────────────────────────────────────────── */
-.resume__header { padding-bottom: 28px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
-.resume__id { display: flex; gap: 18px; align-items: flex-start; }
-.resume__name { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 800; letter-spacing: -0.03em; }
-.resume__name-en { color: var(--text-3); font-weight: 500; font-size: .6em; margin-left: 6px; }
-.resume__role { color: var(--text-2); font-weight: 600; margin-top: 4px; }
-.resume__tagline { color: var(--text-2); margin-top: 8px; }
-.resume__contacts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; font-size: .92rem; font-weight: 600; color: var(--text-2); }
+.resume__header {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px 26px; align-items: center;
+  padding-bottom: 28px; border-bottom: 1px solid var(--border); margin-bottom: 8px;
+}
+.resume__photo {
+  width: 132px; height: auto; aspect-ratio: 600 / 771; object-fit: cover;
+  border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface);
+}
+.resume__intro { min-width: 0; }
+.resume__name { font-size: clamp(1.7rem, 4.4vw, 2.3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+.resume__name-en { color: var(--text-3); font-weight: 500; font-size: .55em; margin-left: 6px; letter-spacing: 0; white-space: nowrap; }
+.resume__role { color: var(--text); font-weight: 700; margin-top: 8px; }
+.resume__tagline { color: var(--text-2); margin-top: 4px; }
+.resume__contacts {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px;
+  padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.resume__contacts div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.resume__contacts dt { font-size: .76rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
+.resume__contacts dd { font-size: .92rem; font-weight: 600; color: var(--text-2); overflow-wrap: anywhere; }
 .resume__contacts a:hover { color: var(--text); }
-.resume__tools { margin-top: 14px; }
-.resume__section { padding: 32px 0 0; }
-.resume__h2 { font-size: .85rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin-bottom: 16px; }
+.resume__tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 560px) {
+  .resume__header { gap: 18px; align-items: start; }
+  .resume__photo { width: 96px; border-radius: var(--radius-sm); }
+  .resume__contacts { grid-template-columns: 1fr; padding: 16px; }
+}
+.resume__section { padding: 34px 0 0; }
+.resume__h2 {
+  display: flex; align-items: center; gap: 12px;
+  font-size: .85rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin-bottom: 18px;
+}
+.resume__h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 .resume__summary { color: var(--text-2); font-size: 1.02rem; }
-.resume__entry + .resume__entry { margin-top: 28px; padding-top: 28px; border-top: 1px dashed var(--border); }
-.resume__entry-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.resume__facts {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 20px;
+  background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+}
+.resume__facts li { background: var(--bg); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.resume__fact-num { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.resume__fact-num small { font-size: .5em; font-weight: 700; color: var(--text-2); margin-left: 3px; letter-spacing: 0; }
+.resume__fact-label { color: var(--text-2); font-size: .84rem; }
+@media (min-width: 600px) { .resume__facts { grid-template-columns: repeat(4, 1fr); } }
+.resume__entry + .resume__entry { margin-top: 26px; padding-top: 26px; border-top: 1px dashed var(--border); }
+.resume__entry-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .resume__h3 { font-size: 1.15rem; font-weight: 800; }
 .resume__h3--sm { font-size: .95rem; margin: 0 0 8px; }
 .resume__h4 { font-size: 1rem; font-weight: 700; }
+.resume__h4 a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+.resume__h4 a:hover { text-decoration-color: var(--text); }
 .resume__sub { color: var(--text-2); font-size: .95rem; margin-top: 2px; }
-.resume__period { color: var(--text-3); font-size: .88rem; font-weight: 600; white-space: nowrap; flex: none; }
+.resume__period { color: var(--text-3); font-size: .86rem; font-weight: 600; white-space: nowrap; flex: none; font-variant-numeric: tabular-nums; }
 .resume__stack { color: var(--text-3); font-size: .86rem; margin-top: 6px; font-weight: 600; }
-.resume__project { margin-top: 18px; }
+.resume__project { margin-top: 22px; padding-left: 16px; border-left: 2px solid var(--border); }
 .resume__bullets { margin-top: 10px; padding-left: 1.2em; list-style: disc; }
 .resume__bullets li { color: var(--text-2); font-size: .95rem; }
+.resume__bullets li::marker { color: var(--text-3); }
 .resume__bullets li + li { margin-top: 5px; }
-.resume__links { display: flex; gap: 14px; margin-top: 10px; font-size: .9rem; font-weight: 600; color: var(--text-2); }
+.resume__links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: .9rem; font-weight: 600; color: var(--text-2); }
 .resume__links a:hover { color: var(--text); }
+.resume__side { display: grid; gap: 20px 32px; }
+@media (min-width: 600px) { .resume__side { grid-template-columns: 1fr 1fr; } }
 .resume__skills { display: grid; gap: 12px; }
 .resume__skill { display: grid; grid-template-columns: 120px 1fr; gap: 10px; }
 .resume__skill dt { font-weight: 700; }
 .resume__skill dd { color: var(--text-2); font-size: .95rem; }
-@media (max-width: 480px) { .resume__skill { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 480px) {
+  .resume__skill { grid-template-columns: 1fr; gap: 2px; }
+  .resume__entry-head { flex-direction: column; gap: 2px; }
+}
 .resume__cols { display: grid; gap: 24px; }
 @media (min-width: 600px) { .resume__cols { grid-template-columns: 1fr 1fr; } }
 .resume__plain li { color: var(--text-2); font-size: .95rem; }
@@ -366,6 +405,7 @@ button.chip:hover { color: var(--text); border-color: var(--border-strong); }
 .resume__plain--inline a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
 .resume__plain--inline a:hover { color: var(--text); }
 .resume__h3--sm + .resume__plain + .resume__h3--sm { margin-top: 20px; }
+.print-only { display: none; }
 
 /* ── 푸터 ──────────────────────────────────────────────────── */
 .site-footer { border-top: 1px solid var(--border); padding: 28px 0 40px; }
@@ -382,17 +422,39 @@ button.chip:hover { color: var(--text); border-color: var(--border-strong); }
 
 /* ── 인쇄(이력서 PDF) ──────────────────────────────────────── */
 @media print {
-  :root, :root[data-theme="dark"] {
-    --bg: #fff; --surface: #fff; --surface-2: #f2f2f2; --border: #ddd; --border-strong: #bbb;
+  :root, :root[data-theme="dark"], :root[data-theme="light"] {
+    --bg: #fff; --surface: #fff; --surface-2: #f2f2f2; --border: #d9d9d9; --border-strong: #bbb;
     --text: #000; --text-2: #222; --text-3: #666; --accent: #000; --accent-fg: #fff;
+    color-scheme: light;
   }
-  body { font-size: 11pt; background: #fff; }
-  .site-header, .site-footer, .no-print, .theme-toggle, .backlink, .post-nav { display: none !important; }
+  html { font-size: 9.5pt; background: #fff; }
+  body { background: #fff; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .site-header, .site-footer, .no-print, .theme-toggle, .backlink, .post-nav, .skip-link { display: none !important; }
+  .print-only { display: inline; font-weight: 500; color: var(--text-3); }
   .site-main { padding: 0; }
   .container { max-width: none; padding: 0; }
-  .resume__section { padding-top: 18px; break-inside: avoid; }
-  .resume__entry { break-inside: avoid; }
-  a { color: inherit; }
+  a { color: inherit; text-decoration: none !important; }
   .avatar { display: none; }
-  @page { margin: 16mm 14mm; }
+
+  .resume__header { grid-template-columns: 27mm minmax(0, 1fr); gap: 5mm 7mm; padding-bottom: 5mm; margin-bottom: 0; }
+  .resume__photo { width: 27mm; border-radius: 1.5mm; }
+  .resume__name { font-size: 20pt; }
+  .resume__contacts { display: flex; flex-wrap: wrap; gap: 1.2mm 7mm; padding: 0; border: 0; }
+  .resume__contacts div { display: flex; gap: 2mm; }
+  .resume__contacts dd { font-size: 9pt; overflow-wrap: normal; }
+  .resume__section { padding-top: 5mm; }
+  .resume__h2 { margin-bottom: 3mm; break-after: avoid; }
+  .resume__facts { margin-top: 3mm; grid-template-columns: repeat(4, 1fr); }
+  .resume__facts li { padding: 2.5mm 3.5mm; }
+  .resume__fact-num { font-size: 14pt; }
+  .resume__entry + .resume__entry { margin-top: 4mm; padding-top: 4mm; }
+  .resume__entry-head { break-after: avoid; }
+  .resume__project { margin-top: 3.2mm; break-inside: avoid; }
+  .resume__entry--compact, .resume__side, .resume__facts, .resume__skills, .resume__cols { break-inside: avoid; }
+  .resume__bullets { margin-top: 1.5mm; }
+  .resume__bullets li + li { margin-top: .6mm; }
+  .resume__side { grid-template-columns: 1fr 1fr; gap: 3mm 8mm; }
+  .resume__cols { grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .resume__skills { gap: 1.5mm; }
+  @page { size: A4; margin: 13mm 14mm; }
 }

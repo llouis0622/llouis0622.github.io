@@ -9,7 +9,9 @@ intro: >-
   엔지니어입니다. RAG 챗봇, 온톨로지 질의 시스템, MLOps 플랫폼을 만들었습니다.
 location: Busan, Republic of Korea
 email: llouis0622@gmail.com
-avatar: https://avatars.githubusercontent.com/u/84135911?v=4
+# avatar: 홈과 검색 카드에 쓰는 정사각형 사진 · photo: 이력서에 쓰는 세로 증명사진
+avatar: /assets/img/avatar.jpg
+photo: /assets/img/profile.jpg
 
 now:
   company: 동연에스엔티
@@ -17,27 +19,31 @@ now:
   title: AI 연구원
   since: 2026.08
   focus:
-    - "Ontology: 회사 DB에서 업무 지식을 복원해 근거와 함께 답하는 질의 시스템"
-    - "OCR MLOps: 라벨링부터 승격까지 노드로 잇는 사내 MLOps 플랫폼"
-    - "AI 서버: Orca 공용 서버와 GitLab, 관리 대시보드 구축 · 운영"
+    - "Ontology: Claude가 쓴 SQL을 서버가 검사해 근거와 함께 답하는 질의 시스템"
+    - "OCR MLOps: 라벨링부터 승격까지 노드로 잇는 사내 MLOps 플랫폼, 운영 인수 준비"
+    - "AI 서버: 팀별 Orca 서버와 GitLab, 관리 대시보드 구축 · 운영"
     - "HR · ESH 챗봇: 사내 규정 · 법령 RAG 챗봇 고도화"
 
+# contact 숫자가 있는 항목은 그 순서대로 이력서 머리의 연락처에도 나옵니다. (display 가 화면에 보이는 글자)
 links:
   - label: GitHub
     url: https://github.com/llouis0622
     icon: github
-  - label: Notion 이력서
-    url: https://llouis.notion.site/resume
-    icon: notion
+    contact: 2
+    display: github.com/llouis0622
   - label: AIology
     url: https://llouis0622.github.io/AI/
     icon: book
   - label: LinkedIn
     url: https://www.linkedin.com/in/llouis0622/
     icon: linkedin
+    contact: 3
+    display: linkedin.com/in/llouis0622
   - label: Email
     url: mailto:llouis0622@gmail.com
     icon: mail
+    contact: 1
+    display: llouis0622@gmail.com
   - label: Kaggle
     url: https://kaggle.com/llouis0622
     icon: kaggle
