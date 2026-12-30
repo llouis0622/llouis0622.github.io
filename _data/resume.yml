@@ -1,29 +1,31 @@
 # 이력서 데이터. /resume/ 페이지가 이 파일을 읽어 렌더링합니다.
 # 항목을 추가하거나 고치면 페이지에 바로 반영됩니다.
 # 이력서는 이 사이트 한 곳에서만 관리합니다.
+# 수치를 적을 때는 측정 시점 · 환경 · 비교 기준을 함께 적습니다.
 
 updated: 2026-12-30
 
 profile:
   summary: >-
-    회사 데이터를 지식으로 바꾸고, 그 위에서 일하는 AI를 만듭니다.
-    RAG 챗봇, 온톨로지 질의 시스템, MLOps 플랫폼, 공용 AI 서버를 설계부터 운영까지 직접 맡았습니다.
-    답에는 근거를, 실행에는 사람의 승인을 붙입니다.
+    제조 현장의 데이터를 바탕으로 질문에 답하고 업무를 돕는 AI 시스템을 설계하고 운영합니다.
+    사내 규정 검색 챗봇, 온톨로지 기반 질의 시스템, OCR 학습 플랫폼, 여러 팀이 쓰는 AI 개발 환경을 맡았습니다.
+    답에는 근거를 붙이고, 학습 · 승격 · 병합처럼 되돌리기 어려운 일은 사람이 승인합니다.
 
 # 이력서 상단과 홈 '한눈에 보기'가 함께 읽습니다.
+# prefix: 숫자 앞의 작은 글자(선택) · num: 큰 글자 · unit: 숫자 뒤의 작은 글자(선택)
 highlights:
   - num: "99.3"
     unit: "%"
-    label: HR 챗봇 정확도
-  - num: "157"
+    label: 145문항 모델 전환 평가
+  - prefix: 약
+    num: "157"
     unit: "만 행"
-    label: 온톨로지 질의 데이터
-  - num: "37"
-    unit: "종"
-    label: OCR MLOps 노드
-  - num: "1"
-    unit: "st"
-    label: KT 최우수 프로젝트상
+    label: 온톨로지 승인 데이터
+  - num: "81"
+    unit: "개"
+    label: AIology 시각화 실험
+  - num: "최우수상"
+    label: KT 팀 프로젝트
 
 experience:
   - company: 동연에스엔티 (DY S&T)
@@ -32,50 +34,55 @@ experience:
     projects:
       - name: Ontology · 업무 의미 작업대
         period: 2026.09 - 진행 중
-        summary: 회사 DB에서 업무 지식을 복원해 근거와 함께 답하는 질의 시스템. 단독 설계 · 개발
+        summary: 회사 DB에서 업무 지식을 복원하고, 검사를 통과한 SQL로만 답하는 질의 시스템. 단독 설계 · 개발
         stack: [Python, FastAPI, Oracle, SQLite, SQLGlot, RDFLib, Claude API]
         bullets:
           - "외래키가 없는 Oracle 287개 테이블에서 업무 객체와 관계를 복원해 17개 업무 개념 지도로 구성"
-          - "Claude가 SQL을 쓰고, 서버가 표 · 칸 · 권한 기간 · 조건 누락 · 중복 합산을 검사한 뒤 승인된 자료(약 157만 행)에서만 실행"
+          - "Claude가 쓴 SQL을 실행 전에 서버가 사용 권한, 질문 조건 누락, 중복 집계, 단위 혼합으로 검사하고 승인된 자료(약 157만 행)에서만 실행"
+          - "업무 지표의 계산 기준 정리: 섞여 있던 수량 단위를 통일하고, 그룹별 비율은 분자와 분모를 각각 합산한 뒤 계산"
           - "답마다 원천 기록과 조회 경로 제시. 조건이 모자라면 되묻고, 검사를 통과하지 못하면 답하지 않음"
-          - "통화와 수량 단위가 섞인 합산 차단, 외화 매출의 원화 합산, 대화 기록과 이어 묻기 구현"
-          - "다른 회사 DB에도 쓰도록 범용화, 합성 회사 질문 14개 전부 통과. 자동 시험 5,800여 건 통과"
+          - "업무 정의 14개를 실제 자료와 독립 대조해 실행 상태로 전환. 범용화 검증은 다른 회사를 가정한 합성 질문 14개로 따로 수행"
+          - "자동 시험 5,989건 통과(Python 4,773 · JavaScript 1,216, 2026.12.30 로컬 실행, 실제 DB에 붙는 시험 6건 제외)"
       - name: OCR MLOps 플랫폼
         period: 2026.10 - 진행 중
-        summary: 라벨링부터 학습, 평가, 승격까지 노드로 잇는 사내 MLOps 플랫폼. 설계 · 개발
+        summary: 라벨링부터 학습, 평가, 승격까지 잇는 사내 MLOps 플랫폼. 설계 · 개발
         stack: [FastAPI, Next.js, React Flow, PostgreSQL, Label Studio, MLflow, ONNX]
         bullets:
-          - "노드 37종을 화면에서 이어 학습 흐름을 구성, 사람이 승인해야 실행"
-          - "학습과 분리한 평가, 같은 조건끼리만 비교. GPU 서버에서 검출과 인식 전체 흐름 완주"
-          - "ONNX 변환부터 승격 승인, 서빙까지 연결"
+          - "라벨링부터 학습 · 평가 · 승격까지 화면에서 노드로 잇는 흐름 설계. 노드 카탈로그 37종 가운데 34종이 실행 모듈(2026.11 집계)"
+          - "학습과 승격은 연결 검사를 통과하고 사람이 승인한 구성만 실행. 평가는 같은 조건의 결과끼리만 비교"
+          - "검출 · 인식 학습 흐름은 GPU 서버에서 검증. 전체 서비스의 운영 인수는 준비 단계"
           - "비개발자용 캔버스: 예시 흐름 4종, 다음 노드 추천, 잘못된 연결 사전 차단, 단계 안내"
-          - "계정 · 구성원 관리와 서빙 지연 · 오류 집계 도구로 운영 인수 준비. 자동 시험 2,590여 건 통과"
+          - "예측에 쓰인 모델 버전별로 처리 지연과 성공 건수를 비교하는 집계 추가"
+          - "백엔드 시험 2,596건과 화면 E2E 38건 통과(2026.12.30, 로컬 CPU · 합성 자료)"
       - name: AI 서버 구축 · 운영
         period: 2026.10 - 진행 중
-        summary: Orca 기반 공용 AI 서버와 GitLab, 관리 대시보드 구축 · 운영
+        summary: 여러 팀이 쓰는 AI 개발 환경과 GitLab, 관리 대시보드 구축 · 운영
         stack: [Orca, Claude Code, Codex, GitLab, FastAPI, React]
         bullets:
-          - "공용 서버에 Orca와 GitLab 구축. 팀마다 Orca 서버를 나누고(4개 팀) 자원 상한 적용"
-          - "사내 계정을 확인한 뒤 접속 링크를 발급하는 Orca 플러그인 개발"
-          - "실행 중인 에이전트, 팀 · 사용자별 사용량과 한도, GitLab 활동을 보는 관리 대시보드 개발"
-          - "메모리 부족 · AI 계정 상태 알림, 자체 감시와 자동 재시작, 주간 리포트, 백업 · 복원 절차 구축"
-      - name: 사내 HR · ESH RAG 챗봇
+          - "팀별 작업 환경을 나누고 자원 상한 적용. 사내 계정을 확인한 뒤 접속을 연결하는 플러그인 개발"
+          - "실행 중인 에이전트, 팀 · 사용자별 사용량, GitLab 활동을 보는 관리 대시보드와 주간 리포트 개발"
+          - "동시에 들어온 화면 요청이 같은 계산을 중복하던 문제 해결. 서비스가 응답해도 화면 데이터가 갱신되지 않는 상태까지 자체 감시로 감지"
+          - "자원과 AI 사용 상태를 메뉴바에서 확인하는 macOS 앱(AI Platform Bar)을 대시보드에 연동. 백업 · 복원 절차 구축"
+      - name: 사내 HR · ESH 챗봇
         period: 2026.08 - 진행 중
-        summary: 운영 중인 사내 규정 · 법령 안내 챗봇 고도화
-        stack: [Python, RAG, Hybrid Search, Reranker, vLLM]
+        summary: 운영 중인 사내 규정 · 법령 안내 챗봇의 평가, 검색 품질, 응답 속도 개선
+        stack: [Python, RAG, BM25, Reranker, vLLM]
         bullets:
-          - "145문항 평가로 모델 전환: 정확도 99.3%, 속도 2.9배"
-          - "표 검색 개선과 계산형 질문의 함수 처리, 결함 · 보안 10건 개선"
-          - "ESH 법령 영역으로 확장, 기준 질의 45건 통과"
+          - "145문항 모델 전환 평가(Claude 전수 채점)에서 정확도 99.3%, 중대 오답 · 무응답 0건. 기존 모델 대비 처리 속도 2.9배"
+          - "사내 규정 검색과 계산 처리를 분리하고, 표의 제목 · 행 · 열이 함께 검색되도록 개선"
+          - "리랭커 정밀도를 FP32에서 FP16으로 바꿔, 개발 환경에서 같은 질의 18건의 전체 응답시간 중앙값을 9.05초에서 4.25초로 단축"
+          - "배포 전 회귀 평가 운영: RAG 45/46, Text-to-SQL 66/66. 결함 · 보안 10건 개선"
+          - "ESH 법령 안내로 확장: 기준 질의 15개와 표현 변형을 포함한 45건 평가 통과"
 
 selected_projects:
   - name: 동넷 · 부산 교통약자 맞춤형 경로 추천
     role: AI 팀장 (KT × 한국교통안전공단, 9인 팀)
     period: 2026.06 - 2026.08
-    stack: [FastAPI, React, PostgreSQL, XGBRanker, SHAP, AWS ECS]
+    stack: [FastAPI, React, PostgreSQL, XGBRanker, AWS ECS]
     bullets:
-      - "경사, 계단, 승강기 등 16개 특성으로 경로를 점수화하는 랭킹 모델 개발. NDCG@3 0.92 ~ 0.96"
-      - "지도 API, 공간 데이터, AI 랭킹, 웹 서비스를 하나의 배포 흐름으로 통합"
+      - "부산의 출발지 · 목적지 380쌍에서 수집한 경로 후보 1,137개를 6개 사용자 프로필별로 평가"
+      - "XGBRanker 기반 초기 모델이 학습에서 제외한 76쌍에서 프로필별 NDCG@3 0.922 ~ 0.966 기록. 프로필별 평가 기준을 재현한 정도이며 실사용 만족도 지표는 아님"
+      - "경로 탐색, 공간 피처 추출, API 통합 담당. 추천 이유는 계단 · 경사 · 환승 등 확인된 경로 정보로 설명"
     links:
       - label: Live
         url: https://dongnet.kr
@@ -84,94 +91,116 @@ selected_projects:
   - name: B-BOT · 부산 청년 공간 AI 챗봇
     role: 개발 리드 (KT 디지털인재장학생 부산팀)
     period: 2025.07 - 2025.08
-    stack: [Python, Flask, React, OpenAI API, RAG]
+    stack: [Python, Flask, React, OpenAI API]
     bullets:
-      - "화면, 백엔드, 크롤러, RAG를 혼자 연결해 두 달 만에 완성. 응답 오류율 18% 개선"
-      - "18개 팀 중 최우수 프로젝트상, 개인 최우수 디지털인재상 수상"
+      - "부산 청년공간 34곳의 정보를 팀과 함께 검증하고, 지역 · 인원 · 목적별 검색과 GPT-4o 대화를 연결"
+      - "요청마다 실행하던 크롤링을 주기적 갱신과 캐시 방식으로 전환"
+      - "2026.05 - 2026.07 유지보수: API 설정 분리, 캐시 · 라우팅 개선, QA 피드백 16건 반영, 정보 오류 신고 기능 추가"
+      - "KT 최우수 프로젝트상(팀)과 최우수 디인재상(개인) 수상"
     links:
       - label: Live
         url: https://kt-busan.github.io/busan-chatbot-frontend/
       - label: GitHub
         url: https://github.com/KT-Busan
-  - name: 자영업자 조기 위험 예측 AI
+  - name: 자영업자 조기경보 AI
     role: 모델링 · 피처 설계
     period: 2025.10 - 2025.12
-    stack: [XGBoost, LightGBM, CatBoost, SHAP, Optuna]
+    stack: [Python, XGBoost, LightGBM]
     bullets:
-      - "피처 47개와 3개 모델 앙상블로 Recall 68.2%에서 85.7%로, AUC-ROC 0.912에서 0.964로 개선"
-      - "SHAP으로 매장별 위험 요인 설명"
+      - "카드 거래 데이터에서 매출 추세, 고객 구성, 변동성을 추출해 폐업 위험을 분류하는 파이프라인 개발"
+      - "XGBoost와 LightGBM의 예측을 결합하고 매장별 위험 요인을 정리"
     links:
       - label: GitHub
         url: https://github.com/5-Sin-e-Kait/early_warning_ai_v2
 
-# 직접 만든 도구와 글. 한 줄씩만 적습니다.
+# 직접 만든 도구와 글. 한 줄씩만 적습니다. links 는 여러 개를 둘 수 있습니다.
 side_projects:
-  - name: Coffee & Code
-    period: 2026.12
-    desc: Claude와 GPT(Codex) 코딩 에이전트를 한 화면에서 쓰는 macOS 로컬 앱
-    stack: [Tauri 2, Rust, Svelte 5]
-  - name: 에이전트 하네스
-    period: 2026.11 - 진행 중
-    desc: Claude Code와 Codex 공통 작업 틀. 스스로 검증하게 하고, 되돌릴 수 없는 일만 훅으로 차단
-    stack: [Claude Code, Codex, Python]
   - name: AIology
     period: 2026.09 - 진행 중
-    desc: 한 페이지로 인공지능을 완주하도록 쓴 책. 9부 28장과 코드랩 20편
-    stack: [NumPy, PyTorch]
-    url: https://llouis0622.github.io/AI/
-  - name: TokenBar · MDView
-    period: 2026.10 - 2026.11
-    desc: AI 구독 한도를 보여주는 메뉴바 앱과 읽기 전용 Markdown 뷰어
+    desc: 첫 학습 기계에서 생성 모델과 AI 에이전트까지 28개 장으로 쓴 웹 교과서. 시각화 81개와 코드랩 20편으로 값을 바꾸며 원리를 확인
+    stack: [Astro, React, MDX, Three.js]
+    links:
+      - label: 읽기
+        url: https://llouis0622.github.io/AI/
+      - label: 시각화 실험실
+        url: https://llouis0622.github.io/AI/playground/
+  - name: 에이전트 하네스
+    period: 2026.11 - 진행 중
+    desc: 목표와 완료 조건, 자동 검증, 리뷰, 위험 작업 제어, 병합 승인을 정한 코딩 에이전트 작업 틀. Claude Code 쪽은 목표별 브랜치와 PR로 통합
+    stack: [Claude Code, Codex, Python]
+  - name: Coffee & Code
+    period: 2026.12 - 개발 중
+    desc: Claude와 GPT(Codex) 코딩 에이전트를 한 화면에서 쓰는 macOS 로컬 앱. 저장소별 다중 세션, 승인 카드, Git · 터미널 · 브라우저, 토큰 분석
+    stack: [Tauri 2, Rust, Svelte 5]
+  - name: TokenBar
+    period: 2026.11
+    desc: AI 구독 한도와 시스템 상태를 메뉴바에서 보는 macOS 앱
     stack: [Swift, macOS]
-    url: https://github.com/llouis0622/tokenbar
+    links:
+      - label: GitHub
+        url: https://github.com/llouis0622/tokenbar
+  - name: MDView
+    period: 2026.10
+    desc: 계정과 네트워크 없이 동작하는 읽기 전용 Markdown 뷰어
+    stack: [Swift, macOS]
+    links:
+      - label: GitHub
+        url: https://github.com/llouis0622/MDView
 
+# 기술 이름은 실제로 쓴 프로젝트에 맞춰 묶습니다.
 skills:
-  - group: LLM / RAG
-    items: [RAG, Hybrid Search, Reranking, Text-to-SQL 검증, vLLM, Claude API]
-  - group: Knowledge
-    items: [Ontology Modeling, RDFLib, SQLGlot]
-  - group: Modeling
-    items: [XGBoost, LightGBM, SHAP, PyTorch, PaddleOCR, TrOCR]
-  - group: MLOps / Infra
-    items: [Docker Compose, MLflow, Label Studio, ONNX, GitLab, AWS ECS]
-  - group: Software
+  - group: LLM · 검색
+    items: [RAG, BM25, Reranking, Text-to-SQL 검증, vLLM, Claude API]
+  - group: 지식 모델링
+    items: [Ontology Modeling, SQLGlot, RDFLib]
+  - group: 모델링 · OCR
+    items: [XGBoost, LightGBM, PyTorch, PaddleOCR, TrOCR]
+  - group: MLOps · 인프라
+    items: [MLflow, ONNX, Label Studio, Docker Compose, GitLab, AWS ECS]
+  - group: 소프트웨어
     items: [Python, FastAPI, PostgreSQL, Oracle, React, Next.js]
-  - group: Agent Tools
+  - group: 에이전트
     items: [Claude Code, Codex, Orca, 하네스 설계]
 
 research:
   - name: CS Lab 학부 연구원
     org: 경성대학교
     period: 2024.09 - 현재
-    desc: AI 응용 연구, 알고리즘 스터디 리드
+    desc: 논문 분석과 구현, AI 커리큘럼 정리. 알고리즘 20개 챕터 자료를 만들고 매주 2문제 이상을 PR로 제출 · 리뷰하는 스터디 운영
   - name: AI&DB Lab 학부 연구원
     org: 경성대학교
     period: 2022.02 - 2022.08
     desc: DBMS 쿼리 최적화
 
+# note: 선발 · 개인 · 팀 구분
 awards:
   - name: KT 디지털인재장학생
     org: KT
+    note: 선발
     year: 2025
   - name: KT 최우수 디인재상
     org: KT
+    note: 개인
     year: 2025
   - name: KT 최우수 프로젝트상
     org: KT
+    note: 팀 · B-BOT
     year: 2025
   - name: 학업 우수 장학생
     org: 경성대학교
     year: 2022 · 2026
 
+# 수상이 아닌 참가 실적입니다. 순위는 DACON 공개 대회 이력 기준.
+competitions_note: DACON 5회 참가 (개인 3회 · 팀 2회)
+competitions_url: https://dacon.io/myprofile/496331/competition
 competitions:
-  - name: Dacon 선물 배송 경로 최적화
-    result: Top 12%
+  - name: DACON 선물 배송 경로 최적화
+    result: 29 / 241 · 상위 12.0%
     year: 2024
+  - name: DACON 학습자 수료 예측
+    result: 183 / 733 · 상위 25.0%
 
 education:
   - school: 경성대학교
-    degree: 소프트웨어학 학사 (주전공)
-    period: 2021 - 현재
-  - school: 경성대학교
-    degree: AI수리학 학사 (복수전공)
-    period: 2024 - 현재
+    degree: 소프트웨어학 학사과정 · AI수리학 복수전공
+    period: 2021 - 재학 중

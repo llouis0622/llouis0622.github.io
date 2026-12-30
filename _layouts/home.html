@@ -10,6 +10,7 @@ body_class: is-home
     <div class="hero__id">
       <p class="hero__name">{{ p.name }} <span class="hero__name-en">{{ p.name_en }}</span></p>
       <p class="hero__role">{{ p.role }} · {{ p.now.company }} {{ p.now.title }}</p>
+      {%- if p.fields -%}<p class="hero__fields">{{ p.fields }}</p>{%- endif -%}
     </div>
   </div>
 
@@ -69,7 +70,7 @@ body_class: is-home
   </div>
   <ul class="stats">
     {%- for h in site.data.resume.highlights -%}
-    <li class="stat"><span class="stat__num">{{ h.num }}<small>{{ h.unit }}</small></span><span class="stat__label">{{ h.label }}</span></li>
+    <li class="stat"><span class="stat__num{% unless h.unit %} stat__num--text{% endunless %}">{% if h.prefix %}<small class="stat__prefix">{{ h.prefix }}</small>{% endif %}{{ h.num }}{% if h.unit %}<small>{{ h.unit }}</small>{% endif %}</span><span class="stat__label">{{ h.label }}</span></li>
     {%- endfor -%}
   </ul>
 </section>

@@ -3,11 +3,17 @@ title: "온톨로지 질의 시스템: 근거 있는 답만 내놓기"
 description: "외래키가 없는 287개 테이블에서 업무 지식을 복원하고, 그 위에서 답하는 시스템을 혼자 만들었다."
 category: 업무
 tags: [온톨로지, 지식그래프, 질의시스템]
+redirect_from:
+  - /log/ontology-query-system/
+  - /log/ontology-engine-kickoff/
+  - /log/ontology-17-concepts/
 ---
 
 제조 기업의 ERP · MES 데이터베이스에서 업무 지식을 꺼내 지도로 만들고, 그 위에서 질문에 답하는 시스템을 혼자 설계하고 만들었다.
 
 <!--more-->
+
+> 2026년 10월 당시 구조의 기록이다. 12월에 Claude가 SQL을 쓰고 서버가 검사하는 구조로 바꿨다. 아래 "LLM 분리"의 설명은 지금 구조에 해당하지 않는다. 최신 구조는 [온톨로지: Claude가 SQL을 쓰고 서버가 검사한다]({% post_url 2026-12-30-ontology-claude-sql %})에 적었다.
 
 ## 문제
 

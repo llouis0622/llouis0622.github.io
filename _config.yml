@@ -4,10 +4,10 @@
 # ─────────────────────────────────────────────
 
 title: LLouis
-tagline: AI Engineer · LLM & RAG
+tagline: 오신의 · AI Engineer
 description: >-
-  고객의 요구를 검증 가능한 AI 솔루션으로 바꾸고, 실제 운영까지 연결하는
-  AI 엔지니어 오신의(Shinui Oh)의 이력서와 활동 기록입니다.
+  제조 현장의 데이터로 일하는 AI 시스템을 설계하고 운영하는 AI 엔지니어 오신의(Shinui Oh)의
+  이력서와 활동 기록입니다. 사내 규정 검색, 온톨로지 기반 질의, OCR 학습 플랫폼, AI 개발 환경을 다룹니다.
 url: "https://llouis0622.github.io"
 baseurl: ""
 lang: ko
@@ -21,6 +21,8 @@ author:
 
 # SEO / 소셜
 logo: /assets/img/avatar.jpg
+twitter:
+  card: summary   # 공유 이미지가 정사각형 사진이라 작은 카드로 둡니다.
 social:
   name: Shinui Oh
   links:
@@ -44,6 +46,11 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from
+
+# 글을 합치며 사라진 옛 주소는 각 글의 redirect_from 으로 잇습니다.
+redirect_from:
+  json: false
 
 feed:
   path: feed.xml
